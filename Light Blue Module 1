@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RSCM Voice for Life – Light Blue Module 1</title>
+  <style>
+    :root{--bg:#0f172a;--panel:#0b1220;--ink:#e5e7eb;--muted:#9aa3b2;--line:#253044;--accent:#a7f3d0;--brand:#60a5fa;--good:#34d399;--bad:#f87171}
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(120deg,#0b1220,#111827);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Noto Sans,"Apple Color Emoji","Segoe UI Emoji"}
+    header{position:sticky;top:0;z-index:5;background:rgba(17,24,39,.8);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+    .wrap{max-width:1000px;margin:0 auto;padding:18px 16px}
+    h1{margin:.2rem 0 0;font-size:clamp(22px,3.6vw,36px);line-height:1.1}
+    .sub{color:var(--muted)}
+
+    nav{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    nav button{border:1px solid var(--line);background:#0b1220;color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer}
+    nav button.active{border-color:#36518a;background:#0f1a2e}
+
+    main{max-width:1000px;margin:16px auto;padding:0 16px;display:grid;gap:16px}
+    .card{background:rgba(17,24,39,.75);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .section{padding:18px 18px 8px}
+    .section h2{margin:0 0 8px;color:var(--accent);font-size:1.25rem}
+    .section h3{margin:16px 0 6px;font-size:1.05rem}
+    .grid{display:grid;gap:16px}
+
+    .tip{border-left:3px solid var(--brand);padding:10px 12px;background:#0b1220;border-radius:10px;color:#c7d2fe}
+    .check{display:grid;gap:8px}
+    .check label{display:flex;gap:10px;align-items:flex-start}
+
+    .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--muted)}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+    /* Quiz */
+    .quiz{padding:18px}
+    .qno{color:var(--muted);font-size:.95rem;margin-bottom:6px}
+    .question{font-size:1.25rem;margin:0 0 12px}
+    .answers{display:grid;gap:10px}
+    button.answer{background:#0b1220;border:1px solid var(--line);padding:12px 14px;border-radius:12px;text-align:left;cursor:pointer}
+    button.answer[aria-pressed="true"]{outline:2px solid #36518a}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .primary{background:linear-gradient(180deg,#2563eb,#1d4ed8);border:0;color:white;padding:12px 14px;border-radius:12px;cursor:pointer}
+    .secondary{background:#0b1220;border:1px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:12px;cursor:pointer}
+    .ghost{background:transparent;border:1px dashed var(--line);color:var(--ink);padding:12px 14px;border-radius:12px;cursor:pointer}
+    .progress{height:8px;background:#0b1220;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:12px}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#a78bfa,#34d399)}
+
+    .log{background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}
+    .good{color:var(--good)}
+    .bad{color:var(--bad)}
+
+    footer{color:#94a3b8;opacity:.9;padding:16px;text-align:center}
+    a{color:#93c5fd}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>RSCM Voice for Life – Light Blue Module 1</h1>
+      <div class="sub">Learn the core skills, then take the quiz. Topics: practice habits, posture, breath, even tone, octave scale, diction, and hymn delivery.</div>
+      <nav aria-label="Sections">
+        <button id="tab-learn" class="active">Learn</button>
+        <button id="tab-warmups">Warm ups</button>
+        <button id="tab-quiz">Quiz</button>
+        <button id="tab-results">Results</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEARN -->
+    <section id="learn" class="card section">
+      <h2>Light Blue Module 1: Learning Hub</h2>
+      <div class="grid">
+        <article>
+          <h3>Regular practice</h3>
+          <p>Small amounts often beat long sessions. Aim for fifteen minutes at least five days a week. Keep a practice diary and set a simple plan for each session: warm up, skills, repertoire, and cool down. Work toward small goals that are specific, measurable, achievable, relevant, and time bound. For example: sing an ascending and descending octave scale three times in tune, then sing a verse of a hymn with continuous breath and even tone.</p>
+          <div class="tip"><strong>Director tip:</strong> Put the diary in your music folder. Tick the boxes as soon as you finish. Consistency builds confidence.</div>
+        </article>
+
+        <article>
+          <h3>Posture for singing: standing and sitting</h3>
+          <p><strong>Stand:</strong> feet hip width apart, one foot a little forward. Knees soft, not locked. Pelvis neutral. Rib cage buoyant with the breastbone comfortably lifted. Shoulders free and wide. Neck long with the head balanced gently on top of the spine. Jaw and face relaxed. <strong>Sit:</strong> sit toward the front of the chair on your sit bones, feet flat, the same tall spine and easy shoulders. Bring the music to your eyes rather than dropping the head.</p>
+          <div class="check">
+            <label><input type="checkbox"/> Feet hip width, knees soft</label>
+            <label><input type="checkbox"/> Chest comfortably high, shoulders easy</label>
+            <label><input type="checkbox"/> Head balanced, chin level, jaw free</label>
+            <label><input type="checkbox"/> When seated, on the front of the chair with feet flat</label>
+          </div>
+        </article>
+
+        <article>
+          <h3>Breath management and even tone</h3>
+          <p>Let the belly and lower ribs expand as you breathe. Avoid lifting the shoulders. Start sound gently with stable airflow. Aim for a smooth, un-wobbly tone across the phrase. Think of the breath as a long thread that carries the voice. Plan breaths at musically sensible places such as punctuation and commas in the text.</p>
+          <div class="tip"><strong>Try:</strong> hiss for eight counts, then sing for eight on a comfortable vowel. Repeat 8, 10, 12.</div>
+        </article>
+
+        <article>
+          <h3>Even tone on an octave scale</h3>
+          <p>Sing a simple octave scale up and down on a single pure vowel such as “oo” or “ah.” Keep the tone even through the middle notes and at the top and bottom. Avoid pushing for the high note or dropping the tone low. Use a light hand gesture to trace a smooth arc as you sing.</p>
+        </article>
+
+        <article>
+          <h3>Clear diction: vowels and consonants</h3>
+          <p>Shape pure vowels: <em>ah, eh, ee, oh, oo</em>. Keep the tongue relaxed and the lips doing just enough. Consonants must be clean and on time. Put starting consonants just before the beat so the vowel begins on the beat together. Finish final consonants like <em>t</em> and <em>n</em> together, without clipping the vowel.</p>
+          <div class="tip"><strong>Try:</strong> speak, clap the rhythm, then sing. Feel where words begin and end.</div>
+        </article>
+
+        <article>
+          <h3>Sing a hymn verse</h3>
+          <p>Choose a familiar hymn in a comfortable key. Aim for clear words, projection that reaches the far wall, even tone, and legato line so the notes connect smoothly within each phrase. Plan breaths where the text allows and mark them in the copy. Keep the posture checklist and breath habits while you sing.</p>
+          <ul>
+            <li>Posture tall and easy</li>
+            <li>Breath in time with the music</li>
+            <li>Even tone and legato</li>
+            <li>Vowels pure, consonants clean</li>
+            <li>Finish phrases together</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- WARM UPS -->
+    <section id="warmups" class="card section" hidden>
+      <h2>Warm ups and practice plan</h2>
+      <div class="grid">
+        <article>
+          <h3>Five minute warm up</h3>
+          <ol>
+            <li>Posture check standing or sitting.</li>
+            <li>Silent low breaths, two sets of four.</li>
+            <li>Hiss for eight, then ten.</li>
+            <li>Siren on “ng” from low to high and back.</li>
+            <li>Octave scale on “oo,” then “ah,” smooth and even.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>Ten minute skills</h3>
+          <ul>
+            <li>Octave scales in two keys.</li>
+            <li>Legato two note slurs to feel continuity.</li>
+            <li>Diction drill: speak, clap, sing one hymn line.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Repertoire and cool down</h3>
+          <ul>
+            <li>Sing one verse of a hymn twice with planned breaths.</li>
+            <li>Hum a gentle descending five note pattern to relax.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Practice diary</h3>
+          <p>Write the date, the warm ups, one thing that went well, and one goal for next time. Small steps add up.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="card quiz" hidden>
+      <div class="row">
+        <span class="pill">Light Blue • Module 1</span>
+        <span class="pill" id="qLeft">20 questions</span>
+        <button id="restart" class="ghost">Restart</button>
+      </div>
+      <div class="qno" id="qno"></div>
+      <h3 class="question" id="question"></h3>
+      <div id="answers" class="answers"></div>
+      <div class="controls">
+        <button id="skip" class="secondary">Skip</button>
+        <button id="submit" class="primary" disabled>Submit</button>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="card section" hidden>
+      <h2>Results</h2>
+      <p id="scoreline"></p>
+      <div id="review" class="log" aria-live="polite"></div>
+      <div class="row" style="margin-top:10px">
+        <button id="again" class="primary">Try again</button>
+        <button id="export" class="secondary">Export results (.json)</button>
+      </div>
+    </section>
+
+    <footer>Made for Junior Choir • Light Blue Module 1 • All data stays in this browser</footer>
+  </main>
+
+  <script>
+  // ---------------------------
+  // Question Bank (Module 1)
+  // Types: single, multi
+  // ---------------------------
+  const BANK = [
+    // Regular practice
+    {id:'p1',type:'single',q:'What is the best plan for building singing skill over time?',choices:['One long session at the weekend','Short, regular sessions during the week','Only at choir rehearsal','Only when there is a concert'],answer:[1],explain:'Short, regular practice builds coordination and memory better than a single long session.'},
+    {id:'p2',type:'single',q:'A good basic weekly practice target is:',choices:['Two hours one day','Fifteen minutes on five days','Five minutes once a week','Only at warm up before church'],answer:[1],explain:'Consistency matters more than length. Fifteen minutes on five days is a solid Light Blue habit.'},
+    {id:'p3',type:'multi',q:'What belongs in a simple practice plan? Select all that apply.',choices:['Warm up','Skills work','Repertoire focus','Cool down','Skipping posture because it is boring'],answer:[0,1,2,3],explain:'Warm up, skills, repertoire, and a short cool down form a sensible structure.'},
+
+    // Posture
+    {id:'po1',type:'single',q:'For standing posture, where should your feet be?',choices:['Together with locked knees','Hip width with one slightly forward','Very wide like a lunge','Up on tiptoes'],answer:[1],explain:'Hip width with one foot a little forward gives balance without tension.'},
+    {id:'po2',type:'single',q:'When seated for singing you should sit:',choices:['Leaning back on the chair','On the front of the chair on your sit bones','Cross legged','Perched on one hip'],answer:[1],explain:'Sitting on the front of the chair on the sit bones keeps the spine tall and breath free.'},
+    {id:'po3',type:'single',q:'Which is the best description of the upper body when singing?',choices:['Shoulders lifted toward the ears','Collapsed chest to stay relaxed','Breastbone comfortably lifted with wide easy shoulders','Chin lifted high to the ceiling'],answer:[2],explain:'A buoyant rib cage with wide easy shoulders supports the breath. The chin stays level.'},
+
+    // Breath management
+    {id:'b1',type:'single',q:'What should expand gently when you breathe in?',choices:['Shoulders','Lower ribs and belly','Only the chest while the belly pulls in','Nothing should move'],answer:[1],explain:'Allow the lower ribs and belly to expand. Avoid lifting the shoulders.'},
+    {id:'b2',type:'single',q:'A good image for steady tone is:',choices:['Short puffs of air','A long thread of breath carrying the voice','Holding your breath then pushing hard','Gasping often'],answer:[1],explain:'Think of a long thread of breath keeping the tone even across the phrase.'},
+    {id:'b3',type:'single',q:'Where should you plan breaths?',choices:['Randomly wherever you run out of air','At places that fit the text and phrasing','Never breathe at all','Only between every single note'],answer:[1],explain:'Plan breaths where the words and musical phrasing allow, such as punctuation and commas.'},
+
+    // Even tone and octave scale
+    {id:'e1',type:'single',q:'When singing an octave scale you should aim for:',choices:['Pushing for the top note','Dropping the tone at the bottom','Even tone on every note up and down','Changing vowel for each note'],answer:[2],explain:'Keep the same easy breath and vowel for an even tone across all eight notes.'},
+    {id:'e2',type:'single',q:'Which vowel is a good choice for an even octave scale?',choices:['A random mix of vowels','“Oo” or “Ah” kept consistent','Only whispered consonants','No vowel at all'],answer:[1],explain:'Simple pure vowels such as “oo” or “ah” help keep the tone even.'},
+
+    // Diction
+    {id:'d1',type:'single',q:'Where should the starting consonant go for good ensemble?',choices:['Exactly on the beat','Slightly before the beat so the vowel is on the beat','Far after the beat','There should be no consonant'],answer:[1],explain:'Place consonants just before the beat so the vowel aligns together on the beat.'},
+    {id:'d2',type:'single',q:'Which list shows pure vowel shapes?',choices:['Uh, ih, ay, aw, oo','Ah, eh, ee, oh, oo','Er, ar, or, ur, ir','Ow, oy, ay, ee, uh'],answer:[1],explain:'The core pure vowels are ah, eh, ee, oh, and oo.'},
+    {id:'d3',type:'multi',q:'Choose the good diction habits. Select all that apply.',choices:['Relaxed tongue','Overwide mouth on every vowel','Clean final consonants together','Mumbling to stay relaxed','Speaking the rhythm before singing'],answer:[0,2,4],explain:'Relaxed tongue, clean endings together, and speaking the rhythm first all help clarity.'},
+
+    // Hymn verse performance
+    {id:'h1',type:'single',q:'Legato means:',choices:['Short and choppy notes','Smooth connection between notes in a phrase','Only loud singing','Only soft singing'],answer:[1],explain:'Legato is the smooth connection of the notes within a phrase.'},
+    {id:'h2',type:'single',q:'Projection in a hymn verse is best achieved by:',choices:['Shouting the words','Steady breath, tall posture, clear vowels','Raising the shoulders for big breaths','Pushing from the throat'],answer:[1],explain:'Good projection comes from posture, steady breath, and clear vowel focus.'},
+    {id:'h3',type:'multi',q:'Which checklist items belong before singing a hymn verse? Select all that apply.',choices:['Posture tall and balanced','Plan breaths at commas and punctuation','Lock the knees for stability','Vowels and consonants planned','Drop the head to read the copy'],answer:[0,1,3],explain:'Posture, breath planning, and diction planning help the verse flow. Do not lock knees or drop the head.'},
+
+    // Applied situations
+    {id:'a1',type:'single',q:'You run out of breath two words before the end of a phrase. The best fix is:',choices:['Push harder next time','Plan an earlier breath and take it quickly','Sing quieter so you never breathe','Hold your breath longer before singing'],answer:[1],explain:'Plan a sensible quick breath earlier so the phrase can finish comfortably.'},
+    {id:'a2',type:'single',q:'Your high note sounds tense. The best first step is:',choices:['Lift the chin and shout','Take a freer low breath and keep the vowel simple','Close the mouth almost shut','Give up on the note'],answer:[1],explain:'Free low breath and a simple pure vowel reduce tension at the top.'},
+    {id:'a3',type:'single',q:'Your words are unclear in the church acoustic. Try first:',choices:['Sing everything staccato','Over pronounce vowels and ignore consonants','Place consonants a touch early and lengthen the vowel','Speed up the tempo'],answer:[2],explain:'Early clean consonants with sustained vowels carry better in resonant spaces.'},
+
+    // Knowledge checks
+    {id:'k1',type:'single',q:'Which option is not part of safe healthy posture?',choices:['Knees soft','Head balanced and chin level','Shoulders lifted to help breathing','Feet hip width'],answer:[2],explain:'Shoulders should remain easy and wide, not lifted.'},
+    {id:'k2',type:'single',q:'Which diary note is the most useful?',choices:['“Sang a bit”','“Octave scale x3 even on oo. Hymn verse 1 with breaths at commas. Goal: longer phrase after bar 4.”','“Was at choir”','“Good”'],answer:[1],explain:'Specific notes help you repeat success and plan the next step.'}
+  ];
+
+  // ---------------------------
+  // State
+  // ---------------------------
+  let order = [];
+  let index = 0;
+  let selected = new Set();
+  let score = 0;
+  let review = [];
+
+  const qs = sel => document.querySelector(sel);
+  const qsa = sel => Array.from(document.querySelectorAll(sel));
+
+  // Tabs
+  const tabs = {
+    learn: qs('#learn'),
+    warmups: qs('#warmups'),
+    quiz: qs('#quiz'),
+    results: qs('#results')
+  };
+  function showTab(name){
+    Object.entries(tabs).forEach(([k,el])=>{ el.hidden = (k!==name); });
+    qsa('nav button').forEach(b=>b.classList.remove('active'));
+    qs('#tab-'+name).classList.add('active');
+  }
+  qs('#tab-learn').onclick=()=>showTab('learn');
+  qs('#tab-warmups').onclick=()=>showTab('warmups');
+  qs('#tab-quiz').onclick=()=>{startQuiz();showTab('quiz');};
+  qs('#tab-results').onclick=()=>showTab('results');
+
+  // Quiz controls
+  const qno = qs('#qno');
+  const questionEl = qs('#question');
+  const answersEl = qs('#answers');
+  const submitBtn = qs('#submit');
+  const skipBtn = qs('#skip');
+  const restartBtn = qs('#restart');
+  const bar = qs('#bar');
+  const qLeft = qs('#qLeft');
+
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function startQuiz(){
+    order = shuffle(BANK.map((_,i)=>i));
+    index = 0; score = 0; review = []; selected = new Set();
+    submitBtn.disabled = true;
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const q = BANK[order[index]];
+    qno.textContent = `Question ${index+1} of ${BANK.length}`;
+    qLeft.textContent = `${BANK.length - index} questions left`;
+    questionEl.textContent = q.q;
+    answersEl.innerHTML = '';
+    selected.clear();
+    submitBtn.disabled = true;
+
+    const choiceOrder = shuffle(q.choices.map((c,i)=>({c,i})));
+    choiceOrder.forEach(({c,i})=>{
+      const btn = document.createElement('button');
+      btn.className = 'answer';
+      btn.type = 'button';
+      btn.setAttribute('data-index', i);
+      btn.textContent = c;
+      btn.onclick = ()=>{
+        if(q.type==='single'){
+          selected.clear();
+        }
+        if(selected.has(i)) selected.delete(i); else selected.add(i);
+        qsa('button.answer').forEach(b=>b.setAttribute('aria-pressed','false'));
+        selected.forEach(si=>{
+          const match = qsa('button.answer').find(b => +b.getAttribute('data-index')===si);
+          if(match) match.setAttribute('aria-pressed','true');
+        });
+        submitBtn.disabled = selected.size===0;
+      };
+      answersEl.appendChild(btn);
+    });
+    bar.style.width = `${(index/BANK.length)*100}%`;
+  }
+
+  function gradeCurrent(){
+    const q = BANK[order[index]];
+    const correct = new Set(q.answer);
+    const isRight = selected.size===correct.size && [...selected].every(x=>correct.has(x));
+    if(isRight) score++;
+    const chosen = [...selected].map(i=>q.choices[i]).join(', ');
+    const correctText = q.answer.map(i=>q.choices[i]).join(', ');
+    review.push(`${isRight ? '✔' : '✘'}  ${q.q}\nYour answer: ${chosen || '—'}\nCorrect: ${correctText}\nWhy: ${q.explain}\n`);
+  }
+
+  function next(){
+    if(index < BANK.length-1){
+      index++;
+      renderQuestion();
+    } else {
+      finish();
+    }
+  }
+
+  function finish(){
+    bar.style.width = '100%';
+    const percent = Math.round((score/BANK.length)*100);
+    qs('#scoreline').innerHTML = `You scored <strong>${score}</strong> out of <strong>${BANK.length}</strong> (${percent}%).`;
+    qs('#review').textContent = review.join('\n');
+    showTab('results');
+    saveResults(percent);
+  }
+
+  submitBtn.onclick = ()=>{ gradeCurrent(); next(); };
+  skipBtn.onclick = ()=>{ review.push(`• Skipped: ${BANK[order[index]].q}`); next(); };
+  restartBtn.onclick = ()=>{ startQuiz(); };
+  qs('#again').onclick = ()=>{ showTab('quiz'); startQuiz(); };
+
+  // Results export
+  function saveResults(percent){
+    const attempt = { date: new Date().toISOString(), scorePercent: percent, scoreRaw: `${score}/${BANK.length}` };
+    const store = JSON.parse(localStorage.getItem('lb_m1_results')||'[]');
+    store.push(attempt);
+    localStorage.setItem('lb_m1_results', JSON.stringify(store));
+  }
+  qs('#export').onclick = ()=>{
+    const data = localStorage.getItem('lb_m1_results')||'[]';
+    const blob = new Blob([data], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'light-blue-module-1-results.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Start on Learn
+  showTab('learn');
+  </script>
+</body>
+</html>
